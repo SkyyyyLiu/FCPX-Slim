@@ -10,18 +10,23 @@
 html,body{margin:0;min-height:100%;background:linear-gradient(145deg,var(--bg),var(--paper));color:var(--on);font:14px/1.6 -apple-system,"PingFang SC",sans-serif}
 main{max-width:760px;margin:0 auto;padding:20px 16px}
 .stage{position:relative}canvas#lcd{width:100%;display:block}
+.bar-result{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .dropzone{position:absolute;left:4%;right:4%;top:24%;height:62%;box-sizing:border-box;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px 12px;border:2px dashed var(--line);border-radius:20px;color:var(--on);background:radial-gradient(circle,var(--grid) .75px,transparent 1.3px) 0 0/16px 16px,var(--bg);cursor:pointer;text-align:center;font-size:13px;box-shadow:none;transform:none}
 .dropzone:hover,.dropzone.drag{border-color:color-mix(in srgb,var(--acc) 35%,var(--line));background:radial-gradient(circle,var(--grid) .75px,transparent 1.3px) 0 0/16px 16px,var(--bg);box-shadow:none;transform:none}
 .dropzone[data-loaded="true"] #dropTitle{font:600 17px/1.5 -apple-system,"PingFang SC",sans-serif;overflow-wrap:anywhere;white-space:normal}
 #dropTitle{max-width:100%;box-sizing:border-box;display:block;background:var(--bg);padding:0 6px;border-radius:4px}#dropTitle canvas{display:block;max-width:100%;height:auto!important}.dropzone #dropIcon{width:88px;height:98px}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:16px 0;align-items:start}.bar-actions{display:flex;gap:10px;flex-wrap:wrap;min-width:0}.bar-tools{display:flex;gap:10px;align-items:center;white-space:nowrap}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:16px 0;align-items:start}.bar-actions{display:flex;gap:8px;min-width:0}.bar-tools{display:flex;gap:10px;align-items:center;white-space:nowrap}
 button{background:radial-gradient(circle,var(--btn-dot) .95px,transparent 1.4px) 0 0/12px 12px,linear-gradient(135deg,var(--btn-top),var(--btn-bottom));border:1px solid transparent;color:var(--on);padding:10px 15px;cursor:pointer;border-radius:11px;box-shadow:inset 0 1px 0 var(--btn-glow),0 3px 0 var(--btn-side),0 8px 16px var(--btn-shadow);transform:translateY(0);transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
 button:hover:not(:disabled){background:radial-gradient(circle,var(--btn-dot) .95px,transparent 1.4px) 0 0/12px 12px,linear-gradient(135deg,var(--btn-top),color-mix(in srgb,var(--acc) 8%,var(--btn-bottom)));transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--btn-glow),0 5px 0 var(--btn-side),0 12px 20px var(--btn-shadow)}
 button:active:not(:disabled){background:radial-gradient(circle,var(--btn-dot) .95px,transparent 1.4px) 0 0/12px 12px,linear-gradient(135deg,var(--btn-top),color-mix(in srgb,var(--acc) 11%,var(--btn-bottom)));transform:translateY(2px);box-shadow:inset 0 1px 0 var(--btn-glow),0 1px 0 var(--btn-side),0 3px 7px var(--btn-shadow)}
 button.sel{color:var(--on)}
 button:disabled{color:var(--muted);cursor:default;opacity:.7}
 button canvas{display:block}
-#dt{display:none;align-items:center;gap:8px;border-width:1px}@keyframes on{from{opacity:0}to{opacity:1}}.lays a,.fonts a{color:var(--acc);margin:0 4px}
+.bar-actions>button{min-width:0;min-height:48px;padding-inline:11px}
+.bar-actions canvas{max-width:100%;height:auto!important;margin-inline:auto}
+#dtl{min-width:0}#dta{flex:none}
+@media(max-width:700px){.bar-actions{gap:6px}.bar-actions>button{padding-inline:7px}}
+#dt{display:none;align-items:center;gap:6px;border-width:1px}@keyframes on{from{opacity:0}to{opacity:1}}.lays a,.fonts a{color:var(--acc);margin:0 4px}
 #snd{border:0;padding:8px;background:none;box-shadow:none}
 #detail{display:none;margin-top:4px;padding:12px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle,var(--off) .9px,transparent 1.3px) 0 0/12px 12px,var(--bg)}
 .lib,.ev{padding:8px 0 2px;font-weight:600}.ev{opacity:.8;font-weight:500}
@@ -59,7 +64,7 @@ main{box-sizing:border-box;max-width:792px;min-height:100vh;display:flex;flex-di
 .creator-email{font:11px/1.6 ui-monospace,Menlo,monospace;letter-spacing:-.15px;color:var(--muted);text-decoration:none;white-space:nowrap}.creator-email:hover{color:var(--on);text-decoration:underline}.app-footer a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(max-width:570px){.app-footer{flex-wrap:wrap;gap:14px}.footer-icons{gap:7px}.footer-icons svg{width:26px;height:26px}.creator-credit{margin-left:auto}}
 </style></head><body><main>
-<div class="stage"><canvas id="lcd" role="img" aria-label="FCPX Slim 点阵显示屏"></canvas><button id="dropzone" class="dropzone" type="button" aria-label="拖入 Final Cut Pro 资源库"><canvas id="dropIcon" aria-hidden="true"></canvas><span id="dropTitle" aria-hidden="true"></span></button></div>
+<div class="stage"><canvas id="lcd" role="img" aria-label="FCPX Slim 点阵显示屏"></canvas><div id="barResult" class="bar-result" role="status" hidden></div><button id="dropzone" class="dropzone" type="button" aria-label="拖入 Final Cut Pro 资源库"><canvas id="dropIcon" aria-hidden="true"></canvas><span id="dropTitle" aria-hidden="true"></span></button></div>
 <div id="status" role="status" aria-live="polite"></div>
 <div class="bar"><div class="bar-actions"><button class="p" id="go"></button><button id="empty" hidden></button><button id="rs"></button><button id="fcp" hidden></button><button id="dt" aria-expanded="false"><span id="dtl"></span><span id="dta"></span></button></div><div class="bar-tools"><button id="snd" aria-label="声音开关" role="switch"></button>
 <details class="settings" id="settings"><summary id="settingsLabel" aria-label="显示设置" title="显示设置"><canvas id="gear" aria-hidden="true"></canvas></summary>
@@ -84,13 +89,17 @@ main{box-sizing:border-box;max-width:792px;min-height:100vh;display:flex;flex-di
 <script>
 const GLYS={"u":{" ":[8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"%":[8,0,0,0,0,49,74,74,52,8,8,22,41,41,70,0,0],"-":[8,0,0,0,0,0,0,0,0,0,60,0,0,0,0,0,0],".":[8,0,0,0,0,0,0,0,0,0,0,0,0,24,24,0,0],"/":[8,0,0,0,0,2,2,4,8,8,16,16,32,64,64,0,0],"0":[8,0,0,0,0,24,36,66,70,74,82,98,66,36,24,0,0],"1":[8,0,0,0,0,8,24,40,8,8,8,8,8,8,62,0,0],"2":[8,0,0,0,0,60,66,66,2,12,16,32,64,64,126,0,0],"3":[8,0,0,0,0,60,66,66,2,28,2,2,66,66,60,0,0],"4":[8,0,0,0,0,4,12,20,36,68,68,126,4,4,4,0,0],"5":[8,0,0,0,0,126,64,64,64,124,2,2,2,66,60,0,0],"6":[8,0,0,0,0,28,32,64,64,124,66,66,66,66,60,0,0],"7":[8,0,0,0,0,126,2,2,4,4,4,8,8,8,8,0,0],"8":[8,0,0,0,0,60,66,66,66,60,66,66,66,66,60,0,0],"9":[8,0,0,0,0,60,66,66,66,62,2,2,2,4,56,0,0],"A":[8,0,0,0,0,24,36,36,66,66,126,66,66,66,66,0,0],"B":[8,0,0,0,0,124,66,66,66,124,66,66,66,66,124,0,0],"C":[8,0,0,0,0,60,66,66,64,64,64,64,66,66,60,0,0],"D":[8,0,0,0,0,120,68,66,66,66,66,66,66,68,120,0,0],"E":[8,0,0,0,0,126,64,64,64,124,64,64,64,64,126,0,0],"F":[8,0,0,0,0,126,64,64,64,124,64,64,64,64,64,0,0],"G":[8,0,0,0,0,60,66,66,64,64,78,66,66,70,58,0,0],"H":[8,0,0,0,0,66,66,66,66,126,66,66,66,66,66,0,0],"I":[8,0,0,0,0,62,8,8,8,8,8,8,8,8,62,0,0],"J":[8,0,0,0,0,31,4,4,4,4,4,4,68,68,56,0,0],"K":[8,0,0,0,0,66,68,72,80,96,96,80,72,68,66,0,0],"L":[8,0,0,0,0,64,64,64,64,64,64,64,64,64,126,0,0],"M":[8,0,0,0,0,66,66,102,102,90,90,66,66,66,66,0,0],"N":[8,0,0,0,0,66,98,98,82,82,74,74,70,70,66,0,0],"O":[8,0,0,0,0,60,66,66,66,66,66,66,66,66,60,0,0],"P":[8,0,0,0,0,124,66,66,66,124,64,64,64,64,64,0,0],"Q":[8,0,0,0,0,60,66,66,66,66,66,66,90,102,60,3,0],"R":[8,0,0,0,0,124,66,66,66,124,72,68,68,66,66,0,0],"S":[8,0,0,0,0,60,66,66,64,48,12,2,66,66,60,0,0],"T":[8,0,0,0,0,127,8,8,8,8,8,8,8,8,8,0,0],"U":[8,0,0,0,0,66,66,66,66,66,66,66,66,66,60,0,0],"V":[8,0,0,0,0,65,65,65,34,34,34,20,20,8,8,0,0],"W":[8,0,0,0,0,66,66,66,66,90,90,102,102,66,66,0,0],"X":[8,0,0,0,0,66,66,36,36,24,24,36,36,66,66,0,0],"Y":[8,0,0,0,0,65,65,34,34,20,8,8,8,8,8,0,0],"Z":[8,0,0,0,0,126,2,2,4,8,16,32,64,64,126,0,0],"中":[16,256,256,256,256,16376,8456,8456,8456,8456,8456,16376,8456,256,256,256,256],"入":[16,1024,512,256,256,256,640,640,640,1088,1088,2080,2080,4112,8208,16392,32774],"可":[16,0,32766,16,16,7952,4368,4368,4368,4368,4368,7952,4368,16,16,80,32],"复":[16,4096,4096,8188,8192,24560,36880,8176,4112,8176,1024,4080,6176,25664,896,7280,57358],"工":[16,0,0,32764,256,256,256,256,256,256,256,256,256,256,65534,0,0],"已":[16,0,16368,16,16,16,8208,8208,16368,8192,8192,8192,8196,8196,8196,8188,0],"恢":[16,4160,4160,4160,5118,6272,21648,20624,20754,37202,4436,4752,4648,5160,4164,4228,4354],"扫":[16,4096,4096,5116,4100,64516,4100,4100,5628,6148,12292,53252,4100,4100,5116,20484,8192],"拖":[16,4224,4224,4350,4352,65056,4384,4396,5492,7076,12580,53556,4392,4386,4354,20734,8192],"描":[16,4232,4232,5118,4232,64648,4096,4604,5412,6436,12580,53756,4388,4388,4388,20988,8452],"放":[16,8256,4160,64,65152,8446,8456,16008,9352,9352,9296,9296,9248,17488,21640,35076,514],"明":[16,0,252,31876,17540,17540,17660,31876,17540,17540,17660,31876,17540,260,260,532,1032],"清":[16,8256,4160,6140,64,33784,16448,20478,2048,5112,4616,5112,57864,9208,8712,8744,528],"理":[16,0,508,64804,4388,4604,4388,4388,32252,4128,4128,4604,4128,7200,57376,17406,0],"省":[16,256,4368,4360,8484,16576,768,3072,16376,53256,8184,4104,8184,4104,4104,8184,4104],"程":[16,0,3580,61700,4356,4356,65020,4096,14336,13820,21536,20512,37372,4128,4128,4128,6142],"细":[16,4096,4096,8700,9508,17700,63780,4388,8484,16892,64804,16676,292,7460,57636,16892,260],"置":[16,32764,17476,17476,32764,256,65534,512,8176,4112,8176,4112,8176,4112,8176,4112,65534],"节":[16,2080,2080,65534,2080,2080,0,32760,520,520,520,520,592,544,512,512,512],"释":[16,3072,62460,4356,21640,14416,4128,64728,4902,12320,14844,21536,20512,37886,4128,4128,4128],"重":[16,16,248,16128,256,65534,256,8176,4368,8176,4368,8176,256,16376,256,65534,0],"选":[16,64,8768,4672,5112,1088,64,63484,4384,4384,4384,4644,4644,5148,10240,18430,0],"消":[16,64,8776,4424,4432,32832,17400,18952,2568,5112,4616,57864,9208,8712,8712,8744,528],"另":[16,0,8176,4112,4112,4112,8176,512,512,32760,520,1032,1032,2056,4104,8272,16416],"确":[16,64,64,64636,4228,4360,8958,15506,25746,25854,42130,9362,9470,15506,9490,8458,516],"次":[16,128,16512,8320,8444,260,2312,2624,5184,4160,57504,8352,8464,8464,8712,9220,2050],"删":[16,2,31682,19010,19018,19018,19018,19018,65514,19018,19018,19018,19018,19010,23106,34122,2180],"空":[16,512,256,32766,16386,34852,4112,8200,0,8176,256,256,256,256,256,32764,0],"认":[16,64,8256,4160,4160,64,64,61504,4160,4256,4256,4256,5392,6416,4616,1028,2050],"永":[16,512,256,128,7936,260,264,32144,1440,1344,2368,2336,4368,8456,49414,1280,512],"取":[16,0,65408,8956,8772,15940,8772,8772,15940,8744,8744,10152,64016,16912,552,580,642],"久":[16,1024,1024,1024,2016,2080,2080,4160,8256,16512,128,320,576,1056,2064,12296,49158],"本":[16,256,256,256,256,32764,896,1344,1344,2336,4368,8456,20452,33026,256,256,256],"除":[16,0,30784,18496,20640,20752,25096,22006,18496,18496,19452,26688,20816,16968,17476,16708,16512]},"d":{" ":[4,0,0,0,0,0,0,0,0,0,0,0,0,0],"%":[8,0,0,66,164,168,72,16,36,42,74,132,0,0],"-":[7,0,0,0,0,0,0,126,0,0,0,0,0,0],".":[5,0,0,0,0,0,0,0,0,0,0,12,12,0],"/":[7,0,2,2,4,4,8,8,16,16,32,32,64,64],"0":[7,0,0,60,66,66,66,66,66,66,66,60,0,0],"1":[6,0,0,56,8,8,8,8,8,8,8,62,0,0],"2":[7,0,0,60,66,66,4,8,16,32,64,126,0,0],"3":[7,0,0,60,66,2,2,28,2,2,66,60,0,0],"4":[7,0,0,12,20,36,36,68,68,126,4,4,0,0],"5":[7,0,0,126,64,64,124,2,2,2,66,60,0,0],"6":[7,0,0,60,66,64,92,98,66,66,66,60,0,0],"7":[7,0,0,126,4,4,8,8,8,16,16,16,0,0],"8":[7,0,0,60,66,66,66,60,66,66,66,60,0,0],"9":[7,0,0,60,66,66,66,62,2,2,66,60,0,0],"A":[9,0,0,48,48,72,72,132,132,252,258,258,0,0],"B":[7,0,0,124,66,66,66,124,66,66,66,124,0,0],"C":[7,0,0,30,32,64,64,64,64,64,32,30,0,0],"D":[8,0,0,248,132,130,130,130,130,130,132,248,0,0],"E":[7,0,0,126,64,64,64,124,64,64,64,126,0,0],"F":[7,0,0,126,64,64,64,124,64,64,64,64,0,0],"G":[8,0,0,60,66,128,128,142,130,130,66,62,0,0],"H":[8,0,0,130,130,130,130,254,130,130,130,130,0,0],"I":[4,0,0,14,4,4,4,4,4,4,4,14,0,0],"J":[4,0,0,2,2,2,2,2,2,2,2,2,2,2],"K":[7,0,0,66,68,72,80,96,80,72,68,66,0,0],"L":[7,0,0,64,64,64,64,64,64,64,64,126,0,0],"M":[9,0,0,390,390,330,330,306,306,258,258,258,0,0],"N":[8,0,0,194,194,162,162,146,146,138,138,134,0,0],"O":[8,0,0,56,68,130,130,130,130,130,68,56,0,0],"P":[7,0,0,124,66,66,66,66,124,64,64,64,0,0],"Q":[8,0,0,56,68,130,130,130,130,130,68,56,6,0],"R":[7,0,0,124,66,66,66,124,72,68,68,66,0,0],"S":[7,0,0,60,66,64,64,60,2,2,66,60,0,0],"T":[8,0,0,254,16,16,16,16,16,16,16,16,0,0],"U":[8,0,0,130,130,130,130,130,130,130,68,56,0,0],"V":[8,0,0,130,130,130,68,68,40,40,16,16,0,0],"W":[12,0,0,2114,2114,2210,1188,1300,1300,1300,520,520,0,0],"X":[8,0,0,130,130,68,40,16,40,68,130,130,0,0],"Y":[8,0,0,130,68,40,16,16,16,16,16,16,0,0],"Z":[8,0,0,254,2,4,8,16,32,64,128,254,0,0],"中":[13,128,128,4092,2180,2180,2180,4092,2180,128,128,128,128,0],"入":[13,768,128,128,128,320,320,320,544,544,1040,2056,4102,0],"可":[13,4,8190,8,1992,1096,1096,1096,1992,1096,8,40,16,0],"复":[13,512,2046,3080,6136,1032,2040,512,2040,2576,4384,192,3900,0],"工":[13,16,4088,128,128,128,128,128,128,128,136,8188,0,0],"已":[13,4088,8,8,8,2056,4088,2048,2048,2050,2050,2050,2046,0],"恢":[13,1088,1088,5630,5696,5520,5266,1364,1368,1064,1064,1092,1154,0],"扫":[13,1024,1278,1026,7938,1026,1026,1662,7170,1026,1026,5374,2048,0],"拖":[13,1152,1152,1276,7968,1184,1212,1764,7588,1196,1186,5250,2174,0],"描":[13,1096,1096,1278,8008,1024,1278,1682,7422,1170,1170,5374,2178,0],"放":[13,1040,528,8126,1060,1124,1956,1172,1172,1160,2184,2196,4962,0],"明":[13,124,3908,2372,2428,3908,2372,2428,3908,2372,68,132,268,0],"清":[13,2080,1534,32,4860,2592,1534,1156,1276,6276,2300,2180,2188,0],"理":[13,254,7826,1170,1278,1170,7826,1278,1040,1788,6160,16,510,0],"省":[13,256,1296,2348,4420,384,2032,3088,6128,1040,2032,1040,2032,0],"程":[13,380,7748,1092,8060,1024,1660,3344,5136,5244,1040,1040,1278,0],"细":[13,1278,1170,2194,2706,7314,1278,2706,7314,146,1682,6398,130,0],"置":[13,4092,2340,2340,4092,64,8190,128,1008,528,1008,528,8190,0],"节":[13,272,8190,272,0,4092,132,132,132,132,152,128,128,0],"释":[13,892,7236,5416,3640,8134,1040,3708,3344,5374,5136,1040,1040,0],"重":[13,240,3968,128,8188,1168,2032,1168,2032,128,4088,128,8188,0],"选":[13,2208,1184,1276,288,32,7678,1104,1106,1170,1294,2560,4606,0],"消":[13,2064,1170,84,4112,2300,1156,1276,1156,6396,2180,2180,2188,0],"另":[13,2040,1032,1032,2040,1160,128,4092,132,260,260,548,3096,0],"确":[13,32,8060,1096,2302,3986,6802,2814,2706,2814,3730,2194,278,0],"次":[13,64,2112,1150,1090,660,528,1040,7184,1064,1064,1092,130,0],"删":[13,3810,2730,2730,2730,2730,8186,2730,2730,2730,2722,4770,5998,0],"空":[13,128,8188,4100,4644,1040,6152,2032,128,128,128,128,8188,0],"认":[13,1040,528,528,16,7696,528,528,680,808,1604,644,258,0],"永":[13,64,32,964,72,3920,352,336,592,584,1094,2368,128,0],"取":[13,8064,2430,2372,3908,2340,2344,3880,2320,2448,7976,324,386,0],"久":[13,256,288,1008,544,1056,2112,64,160,160,272,1550,6148,0],"本":[13,128,128,8188,128,448,672,1168,2184,6134,128,128,128,0],"除":[13,7696,4648,4676,5250,6268,5136,4862,4624,6740,5266,4370,4144,0],"全":[13,128,320,544,1040,2056,6134,128,128,2032,128,128,8188,0],"安":[13,128,64,4092,2052,128,8190,272,528,288,224,792,3076,0],"来":[13,128,128,4088,1168,672,8188,128,448,672,1168,6284,128,0],"加":[13,512,512,8158,594,594,594,594,1106,1106,1106,2142,4498,0],"库":[13,64,2046,1056,1534,1088,1168,1532,1040,1040,3070,2064,4112,0],"源":[13,2558,1296,288,4476,2372,1404,1348,1404,6416,2644,2706,3378,0],"资":[13,2304,1532,1352,6720,2224,2316,2032,1168,1168,1168,864,7196,0],"载":[13,544,4008,548,8190,1056,8100,2596,4008,528,8106,582,642,0],"盘":[13,64,1016,648,584,8190,648,1096,2064,2044,1316,1316,8190,0],"硬":[13,254,7952,1278,1170,3838,6802,2814,2576,2768,3616,2640,398,0],"间":[13,2556,1028,4100,5092,4644,4644,5092,4644,4644,5092,4116,4104,0],"导":[13,2040,1032,2040,1028,1028,2044,16,8190,528,272,336,32,0],"择":[13,1278,1092,1064,7952,1064,1238,1552,7292,1040,1534,5136,2064,0],"撤":[13,2320,2192,3056,7518,2996,2644,3028,6728,3016,2632,2644,6882,0],"新":[13,518,8152,2192,1296,8158,532,8148,532,2708,2644,4644,1604,0],"销":[13,2194,2132,3856,4222,8002,1150,8002,1150,1090,1346,1602,1094,0],"！":[13,0,64,64,64,64,64,64,64,64,0,64,64,0],"你":[13,576,576,1278,1156,3368,5152,1192,1188,1314,1570,1056,1120,0],"啦":[13,288,272,7432,6142,5380,5444,5544,5928,7464,264,272,894,0],"够":[13,2064,2078,4002,4308,3720,2704,2798,3730,2730,132,136,880,0],"瘦":[13,32,2046,1316,5412,3580,1316,3580,5152,1532,1096,2096,4558,0],"经":[13,1276,1032,2064,2600,7236,1410,2684,7184,16,1552,6160,254,0]}};Object.assign(GLYS.d,{"原":[13,2046,1056,1088,1532,1284,1532,1284,1532,1056,1320,2340,4706,0],"去":[13,128,128,128,2040,128,128,8190,256,288,528,4088,1032,0],"片":[13,544,544,544,1022,512,512,1008,528,528,1040,1040,6160,0]});
 const GLY=GLYS.d,GH=13;
+GLY['完']=[13, 64, 32, 4094, 2050, 1016, 0, 4094, 272, 272, 528, 530, 1054, 6144];
+GLY['成']=[13, 40, 36, 2046, 1056, 1058, 2002, 1108, 1096, 1096, 2452, 2085, 4295, 2];
+GLY['待']=[13, 1056, 2556, 4128, 1056, 2558, 6152, 2558, 2312, 2184, 2184, 2056, 2104, 0];
+GLY['·']=[5,0,0,0,0,0,0,4,0,0,0,0,0,0];
 const BIG={"0":"01110 10001 10011 10101 11001 10001 01110","1":"00100 01100 00100 00100 00100 00100 01110","2":"01110 10001 00001 00010 00100 01000 11111","3":"11110 00001 00001 01110 00001 00001 11110","4":"00010 00110 01010 10010 11111 00010 00010","5":"11111 10000 11110 00001 00001 10001 01110","6":"00110 01000 10000 11110 10001 10001 01110","7":"11111 00001 00010 00100 01000 01000 01000","8":"01110 10001 10001 01110 10001 10001 01110","9":"01110 10001 10001 01111 00001 00010 01100","%":"11001 11010 00010 00100 01000 01011 10011"};
 let DATA=[],TOTAL=0,scanData=null,realProgress=0,nativeDone=false,recoveryAvailable=false,recovering=false,currentCanEmpty=false,fcpOpening=false,loadedName='',language=localStorage.getItem('language')||'zh';
 const tr=(zh,en)=>language==='en'?en:zh;
 const send=(command,rest={})=>{const bridge=window.webkit?.messageHandlers?.slim;if(bridge)bridge.postMessage({command,...rest});else if(command!=='ready'){const notice='请在 FCPX Slim 应用中操作；单独打开 HTML 文件不能访问磁盘。';message(notice,true);if(command==='browse')document.getElementById('browserItems').textContent=notice}};
 document.querySelectorAll('.app-footer a').forEach(link=>link.addEventListener('click',event=>{if(window.webkit?.messageHandlers?.slim){event.preventDefault();send('openCreator',{url:link.getAttribute('href')})}}));
 const fmt=n=>{if(n>=1024)return(n/1024).toFixed(2)+'GB';if(n<1)return Math.round(n*1024)+'KB';return n.toFixed(1)+'MB'};
-const status=document.getElementById('status');
+const status=document.getElementById('status'),barResult=document.getElementById('barResult');
 function message(s,error=false){status.textContent=s;status.className=error?'error':''}
 const COLS=120,ROWS=68,D=6,N=COLS*ROWS,BR0=48,BR1=65,BC0=2,BC1=117,BW=BC1-BC0+1,TC=matchMedia('(prefers-reduced-motion:reduce)').matches?1:2400,EX=.85;
 const cv=document.getElementById('lcd'),cx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,3);
@@ -105,20 +114,29 @@ function text(s,c,r,k,width=meas(s)){const origin=c,scale=Math.min(1,width/Math.
 let LH=['',''];function head(l,rt){if(rt&&meas(l)+meas(rt)>COLS-5)rt=rt.replace(/(\d+)\.\d+(?=[A-Z]+$)/,'$1');cv.setAttribute('aria-label',l+' '+rt+(nothingToClean()?'，'+tr('你已经够瘦啦！','ALREADY SLIM'):''));LH=[l,rt];for(let r=0;r<16;r++)for(let c=0;c<COLS;c++)set(c,r,0,0);const oy=(16-GH)>>1;text(l,2,oy,1,rt?COLS-5-meas(rt):COLS-4);if(rt)text(rt,COLS-2-meas(rt),oy,0)}
 function barClear(){for(let i=0;i<N;i++)if(isB[i]){bs[i]=0;mk[i]=0;pend[i]=0}}
 function digits(s){for(let i=0;i<N;i++)if(isB[i])mk[i]=0;let c=BC0+4;for(const ch of s){BIG[ch].split(' ').forEach((row,y)=>{for(let x=0;x<5;x++)if(row[x]==='1')for(let a=0;a<2;a++)for(let d=0;d<2;d++)mk[I(c+x*2+a,BR0+2+y*2+d)]=1});c+=12}}
-function scannedLabel(){
+function barLabel(label,left=BC0+4){
  for(let i=0;i<N;i++)if(isB[i])mk[i]=0;
- let col=BC0+4;const top=BR0+Math.floor((BR1-BR0+1-GH)/2);
- for(const ch of tr('已扫描','SCANNED')){const g=gl(ch);for(let y=0;y<GH;y++)for(let x=0;x<g[0];x++)if(g[1+y]>>(g[0]-1-x)&1)mk[I(col+x,top+y)]=1;col+=g[0]}
+ let col=left;const top=BR0+Math.floor((BR1-BR0+1-GH)/2);
+ for(const ch of label){const g=gl(ch);for(let y=0;y<GH;y++)for(let x=0;x<g[0];x++)if(g[1+y]>>(g[0]-1-x)&1)mk[I(col+x,top+y)]=1;col+=g[0]}
 }
+function scannedLabel(){barLabel(tr('已扫描','SCANNED'))}
 function barDots(c0,c1,f){for(let r=BR0;r<=BR1;r++)for(let c=c0;c<=c1;c++)f(I(BC0+c,r),c)}
+function operationBar(remaining){const width=Math.ceil(BW*remaining);barDots(0,BW-1,(i,c)=>{bs[i]=c<width?1:0})}
+let operationPercent=-1;
+function workProgress(progress){
+ operationBar(1-progress);
+ const percent=Math.min(99,Math.floor(progress*100));
+ if(percent!==operationPercent){operationPercent=percent;digits(percent+'%')}
+}
+function startWorkBar(progress){barClear();operationPercent=-1;workProgress(progress)}
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const sched=(i,time,v)=>{at[i]=time;tv[i]=v;pend[i]=1};
 // selection
 let open_=false,lay='A',anim=false;const sel=new Set();let keys=[];
 const selAll=()=>{sel.clear();keys.forEach(k=>{const [a,b]=k.split('.').map(Number);if(DATA[a].it[b][4])sel.add(k)})};selAll();
 const selMB=()=>{let s=0;DATA.forEach((e,a)=>e.it.forEach((x,k)=>{if(sel.has(a+'.'+k))s+=x[2]}));return s};
-let PCT=60,CUT=46;const nothingToClean=()=>st==='ready'&&scanData&&!scanData.candidates.some(c=>c.eligible&&c.bytes>0);
-const calc=()=>{PCT=TOTAL?Math.round(selMB()/TOTAL*100):0;CUT=Math.round((1-PCT/100)*BW)};
+let PCT=60;const nothingToClean=()=>st==='ready'&&scanData&&!scanData.candidates.some(c=>c.eligible&&c.bytes>0);
+const calc=()=>{PCT=TOTAL?Math.round(selMB()/TOTAL*100):0};
 // sound
 let AC=null,on=localStorage.getItem('sound')!=='off';
 function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
@@ -183,7 +201,7 @@ const SFX={burst:burstSound,suction:suctionSound,
  empty:()=>{[520,260,130].forEach((f,i)=>chipNote(f,i*.065,.065,'square',.04));chipNote(65,.20,.11,'triangle',.055)}
 };
 // state
-let st='idle',T0=0,lastTick=0,shown='',lastFrame=0,visualProgress=0,scanVisual=0,pendingScanResult=null,scanFinishStart=0,scanFinishEnd=0,scanFinishFrom=0;
+let st='idle',T0=0,lastTick=0,lastFrame=0,visualProgress=0,scanVisual=0,pendingScanResult=null,scanFinishStart=0,scanFinishEnd=0,scanFinishFrom=0;
 const SCAN_PRESENT_MS=1100,EMPTY_PRESENT_MS=1200,SCAN_TRACK_MS=170;
 let scanWorkFrom=0,scanWorkTo=null,scanWorkStart=0,scanComparing=false;
 function scanTrack(now){
@@ -192,16 +210,38 @@ function scanTrack(now){
  return scanWorkFrom+(scanWorkTo-scanWorkFrom)*elapsed;
 }
 let emptyVisual=0,emptyNativeDone=false,emptyBytes=0,permanentRun=false,permanentResult=null;
+const COMPLETION_HOLD_MS=340, BIN_SLIDE_MS=420;
+let completionCue=false,completionAnnounced=false;
+function completionSlide(now){
+ const elapsed=now-T0-COMPLETION_HOLD_MS;
+ return elapsed<0?0:TC===1?1:clamp01(elapsed/BIN_SLIDE_MS);
+}
+function resultLabel(){
+ return st==='done'?tr('待永久删除','PENDING DELETION'):tr('已永久删除','PERMANENTLY DELETED');
+}
+function showCompletion(){
+ barClear();
+ completionCue=true;completionAnnounced=false;
+ barResult.hidden=false;barResult.textContent=tr('完成','DONE');
+ barLabel(barResult.textContent,BC0);
+}
+function updateCompletion(now){
+ if(completionCue&&now-T0>=COMPLETION_HOLD_MS){completionCue=false;barClear()}
+ if(!completionAnnounced&&completionSlide(now)===1){
+  completionAnnounced=true;barResult.textContent=resultLabel();
+ }
+}
 function enter(s){if(st==='clean'||s==='clean')stopMotionAudio();if(s!=='clean')clearGravity();st=s;const now=T0=performance.now();lastFrame=now;
+ barResult.hidden=s!=='done'&&s!=='emptied';
  if(s==='idle'){barClear();head('FCPX','SLIM');digits('');message('')}
  if(s==='loaded'){barClear();head('FCPX','SLIM');digits('');message(tr('已加载：','Loaded: ')+loadedName)}
  if(s==='scan'){barClear();scannedLabel();scanVisual=0;scanWorkTo=null;scanComparing=false;pendingScanResult=null;head(tr('扫描中','SCAN'),'SCAN')}else pendingScanResult=null;
  if(s==='ready'){calc();barDots(0,BW-1,i=>bs[i]=1);scannedLabel();head(tr('可安全清理','SAFE CLEAN'),fmt(selMB()))}
- if(s==='clean'){calc();visualProgress=0;head(tr('清理中','CLEAN'),'');shown='';realProgress=0;nativeDone=false;SFX.burst();barDots(0,BW-1,i=>{bs[i]=1;pend[i]=0})}
- if(s==='done'){head(tr('已清理','MOVED'),fmt(selMB()));digits(PCT+'%');SFX.done();message(tr('缓存已移入废纸篓，可撤销清理；永久删除后不可撤销。','Caches moved to Trash. Undo is available; permanent deletion cannot be undone.'))}
- if(s==='emptied'){head(tr('已节省硬盘空间','SPACE SAVED'),fmt(emptyBytes/1048576));digits(PCT+'%')}
- if(s==='emptying'){emptyVisual=0;emptyNativeDone=false;emptyBytes=0;head(tr('清空中','EMPTYING'),'');SFX.empty()}
- if(s==='back'){head(tr('恢复中','RESTORE'),'');realProgress=0;nativeDone=false;visualProgress=0;SFX.back()}
+ if(s==='clean'){calc();visualProgress=0;head(tr('清理中','CLEAN'),'');realProgress=0;nativeDone=false;SFX.burst();startWorkBar(0)}
+ if(s==='done'){head(tr('已清理','MOVED'),fmt(selMB()));showCompletion();SFX.done();message(tr('缓存已移入废纸篓，可撤销清理；永久删除后不可撤销。','Caches moved to Trash. Undo is available; permanent deletion cannot be undone.'))}
+ if(s==='emptied'){head(tr('已节省硬盘空间','SPACE SAVED'),fmt(emptyBytes/1048576));showCompletion()}
+ if(s==='emptying'){startWorkBar(permanentRun?0.5:0);emptyVisual=0;emptyNativeDone=false;emptyBytes=0;head(tr('清空中','EMPTYING'),'');SFX.empty()}
+ if(s==='back'){barClear();head(tr('恢复中','RESTORE'),'');realProgress=0;nativeDone=false;visualProgress=0;SFX.back()}
  ui()}
 function ui(){
  const labels={idle:['加载','LOAD'],loaded:['扫描','SCAN'],scan:['扫描中','SCAN'],ready:['清理','CLEAN'],clean:['清理中','CLEAN'],done:['撤销清理','UNDO CLEAN'],back:['恢复中','RESTORE'],emptying:['清空中','EMPTYING'],emptied:['加载','LOAD']};
@@ -368,6 +408,11 @@ function magnifierPose(now,reduced=TC===1){
  if(reduced)return {x:base,y:BR0-15,angle:0};
  return {x:base+Math.sin(elapsed/280)*2.1+Math.sin(elapsed/130)*.45,y:BR0-15+Math.sin(elapsed/340)*1.1,angle:Math.sin(elapsed/360)*.11};
 }
+function drawResultLine(label,x,y,color){
+ const glyphs=[...label].map(gl);
+ const rows=Array.from({length:GH},(_,row)=>glyphs.map(g=>g[row+1].toString(2).padStart(g[0],'0').replaceAll('1','#')).join(''));
+ drawGlyph(rows,x,y,color);
+}
 function drawScene(now,p){
  if(st!=='clean')clearGravity();
  if(st==='scan'){
@@ -379,9 +424,13 @@ function drawScene(now,p){
   const scale=Math.min(1,100/rows[0].length);drawGlyph(rows,(COLS-rows[0].length*scale)/2,29,p.on,0,scale);return;
  }
  const bin=binGeometry();
+ const finished=st==='done'||st==='emptied';
+ const slide=finished?completionSlide(now):0;
+ if(finished)bin.center+=(12-bin.center)*smooth(slide);
  drawBin(bin,p,st==='clean'||st==='back'||st==='emptying');
  drawGravity(now,p,bin);
  dotContour(RIM_DOTS.filter(([,y])=>y>=0),bin.center,bin.mouth,p.on);
+ if(finished&&slide===1)drawResultLine(resultLabel(),23,31,p.acc);
 }
 function renderFrame(now){
  const dt=Math.max(0,Math.min(50,now-lastFrame));lastFrame=now;
@@ -407,14 +456,15 @@ function renderFrame(now){
  if(st==='emptying'){emptyVisual=TC>1?Math.min(emptyNativeDone?1:.92,emptyVisual+dt/EMPTY_PRESENT_MS):(emptyNativeDone?1:0);if(emptyNativeDone&&emptyVisual>=1)finishEmpty()}
  if(st==='clean'){
   const f=visualProgress;
-  barDots(0,BW-1,(i,c)=>{bs[i]=c<BW-Math.round((BW-CUT)*f)?1:0});
-  const v=Math.round(PCT*f)+'%';if(v!==shown){shown=v;digits(v)}
+  workProgress(f*(permanentRun?0.5:1));
   if(nativeDone&&f>=1){
    if(permanentRun){enter('emptying');emptyNativeDone=permanentResult!==null;emptyBytes=permanentResult??0;message(tr('第 2 步：正在永久删除本次缓存…','Step 2: Permanently deleting these caches…'))}
    else enter('done');
   }
  }
- if(st==='back')barDots(0,BW-1,(i,c)=>{bs[i]=c<CUT+Math.round((BW-CUT)*visualProgress)?1:0});
+ if(st==='emptying')workProgress(permanentRun?0.5+0.5*emptyVisual:emptyVisual);
+ if(st==='done'||st==='emptied')updateCompletion(now);
+ if(st==='back')operationBar(visualProgress);
  const p=screenPalette();cx.globalAlpha=1;cx.drawImage(grid,0,0,COLS*D,ROWS*D);
  const paths=Array.from({length:16},()=>new Path2D()),R=D*.39;
  for(let i=0;i<N;i++){
@@ -637,7 +687,7 @@ lab(rs,'重新选择');lab(dtl,'明细');sw();
 function refreshPrefs(){document.querySelectorAll('.choices').forEach(group=>{const target=document.getElementById(group.dataset.target);group.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',button.dataset.value===target.value))})}
 document.querySelectorAll('.choices').forEach(group=>group.querySelectorAll('button').forEach(button=>button.onclick=()=>{const target=document.getElementById(group.dataset.target);target.value=button.dataset.value;target.dispatchEvent(new Event('change'))}));
 const theme=document.getElementById('theme');theme.value=localStorage.getItem('theme')||'auto';function applyTheme(){document.documentElement.dataset.theme=theme.value;localStorage.setItem('theme',theme.value);labs.forEach(paint);sw();drawGear();panel()}theme.onchange=()=>{applyTheme();refreshPrefs()};applyTheme();
-const lng=document.getElementById('language');lng.value=language;lng.onchange=()=>{language=lng.value;localStorage.setItem('language',language);if(st==='scan'||st==='ready')scannedLabel();ui();if(st==='idle'||st==='loaded')head('FCPX','SLIM');else if(st==='ready')head(tr('可安全清理','SAFE CLEAN'),fmt(selMB()));else if(st==='scan')head(tr('扫描中','SCAN'),'SCAN');else if(st==='clean')head(tr('清理中','CLEAN'),'');else if(st==='done')head(tr('已清理','MOVED'),fmt(selMB()));else if(st==='emptying')head(tr('清空中','EMPTYING'),'');else if(st==='emptied')head(tr('已节省硬盘空间','SPACE SAVED'),fmt(emptyBytes/1048576));else if(st==='back')head(tr('恢复中','RESTORE'),'');if(st==='loaded')message(tr('已加载：','Loaded: ')+loadedName);refreshPrefs()};refreshPrefs();
+const lng=document.getElementById('language');lng.value=language;lng.onchange=()=>{language=lng.value;localStorage.setItem('language',language);if(st==='scan'||st==='ready')scannedLabel();ui();if(st==='idle'||st==='loaded')head('FCPX','SLIM');else if(st==='ready')head(tr('可安全清理','SAFE CLEAN'),fmt(selMB()));else if(st==='scan')head(tr('扫描中','SCAN'),'SCAN');else if(st==='clean')head(tr('清理中','CLEAN'),'');else if(st==='done')head(tr('已清理','MOVED'),fmt(selMB()));else if(st==='emptying')head(tr('清空中','EMPTYING'),'');else if(st==='emptied')head(tr('已节省硬盘空间','SPACE SAVED'),fmt(emptyBytes/1048576));else if(st==='back')head(tr('恢复中','RESTORE'),'');if(st==='loaded')message(tr('已加载：','Loaded: ')+loadedName);if(st==='done'||st==='emptied'){barResult.textContent=completionAnnounced?resultLabel():tr('完成','DONE');if(completionCue)barLabel(barResult.textContent,BC0)}refreshPrefs()};refreshPrefs();
 go.onclick=()=>{document.getElementById('settings').open=false;SFX.click();if(st==='idle'||st==='emptied')openSheet('choose');if(st==='ready')send('prepareClean',{ids:[...sel].map(k=>{const [a,b]=k.split('.').map(Number);return DATA[a].it[b][3]})});if(st==='done')send('restore')};
 rs.onclick=()=>{SFX.click();if(st==='scan'){send('cancel');if(pendingScanResult)enter('idle');return}if(['clean','back','emptying'].includes(st))return;DATA=[];TOTAL=0;scanData=null;loadedName='';keys=[];sel.clear();duplicateGroups.clear();currentCanEmpty=false;open_=false;dt.setAttribute('aria-expanded','false');send('reset');enter('idle')};
 const selectedIDs=()=>[...sel].map(k=>{const [a,b]=k.split('.').map(Number);return DATA[a].it[b][3]});

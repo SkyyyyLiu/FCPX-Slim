@@ -16,8 +16,8 @@ cat > "$task_app/Contents/Info.plist" <<'PLIST'
 <key>CFBundleName</key><string>FCPX Slim</string>
 <key>CFBundleDisplayName</key><string>FCPX Slim</string>
 <key>CFBundleIconFile</key><string>AppIcon.icns</string>
-<key>CFBundleShortVersionString</key><string>0.9.6</string>
-<key>CFBundleVersion</key><string>5</string>
+<key>CFBundleShortVersionString</key><string>0.9.7</string>
+<key>CFBundleVersion</key><string>6</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSHighResolutionCapable</key><true/>

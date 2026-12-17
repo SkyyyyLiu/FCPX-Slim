@@ -1,16 +1,16 @@
 # <img src="docs/images/app-logo.png" width="52" height="52" align="middle" alt=""> FCPX Slim
 
-## [⬇ 下载 FCPX Slim 0.9.6](https://github.com/SkyyyyLiu/FCPX-Slim/releases/download/v0.9.6/FCPX-Slim-0.9.6-arm64.zip)
+## [⬇ 下载 FCPX Slim 0.9.7](https://github.com/SkyyyyLiu/FCPX-Slim/releases/download/v0.9.7/FCPX-Slim-0.9.7-arm64.zip)
 
 **Apple 芯片版 ZIP · macOS 14 或更新版本 · 公开预览版**
 
-[首次打开说明](INSTALL.md) · [版本发布页与 SHA-256 校验](https://github.com/SkyyyyLiu/FCPX-Slim/releases/tag/v0.9.6)
+[首次打开说明](INSTALL.md) · [版本发布页与 SHA-256 校验](https://github.com/SkyyyyLiu/FCPX-Slim/releases/tag/v0.9.7)
 
 FCPX Slim 是胡子盖制作的 Final Cut Pro 资源库瘦身工具。界面采用暖纸色底、圆点组成的状态屏和带轻微起伏的按键。扫描进度、待处理内容和关键状态用琥珀橙标出，文件分类和容量集中在明细里，方便清理前逐项核对。浅色与深色界面使用同一套点阵和状态颜色。
 
 ## 下载与安装
 
-1. 点击上方的 **下载 FCPX Slim 0.9.6**，直接取得 `FCPX-Slim-0.9.6-arm64.zip`。也可以在版本发布页的 **Assets** 找到同名文件。
+1. 点击上方的 **下载 FCPX Slim 0.9.7**，直接取得 `FCPX-Slim-0.9.7-arm64.zip`。也可以在版本发布页的 **Assets** 找到同名文件。
 2. 解压 ZIP，把 `FCPX Slim.app` 拖到「应用程序」，然后从那里双击打开。
 3. 预览版使用临时签名，尚未通过 Apple 公证。如果 macOS 提示无法验证开发者，先关闭提示，再到「系统设置」→「隐私与安全性」找到 FCPX Slim，点击「仍要打开」并确认。[查看完整首次打开说明](INSTALL.md)
 
@@ -22,6 +22,12 @@ FCPX Slim 是胡子盖制作的 Final Cut Pro 资源库瘦身工具。界面采�
 - **一个工程文件夹里有多个资源库。** 可以加载整个工程文件夹，选中要扫描的资源库，处理完再用「导入 FCP」打开所选资源库。
 
 所有扫描和清理都在 Mac 本机执行。
+
+## v0.9.7 更新内容
+
+- 清理和永久删除时，进度条随任务推进逐步退空。处理结束后，原进度区先显示点阵「完成」。
+- 垃圾桶随后滑到左侧，右边用原来的点阵分别显示「待永久删除」或「已永久删除」。顶部继续显示「已清理」或「已节省硬盘空间」及对应容量。
+- 「明细」和其他操作按钮保持在同一行。
 
 ## 界面截图
 
